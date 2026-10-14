@@ -2,7 +2,7 @@
 
 The behavior is tested in-process by the other test modules. Examples run in
 their own process, from their own folder, because they import helper modules by
-name and the step-by-step drafts each register their own scf rules.
+name.
 """
 import pathlib
 import subprocess
@@ -12,11 +12,6 @@ import pytest
 
 EXAMPLES_DIR = pathlib.Path(__file__).parent.parent / "examples"
 EXAMPLES = [
-    # the step-by-step versions from the discussion
-    "steps/demo.py",
-    "steps/demo_generic.py",
-    "steps/demo_native.py",
-    # the kirin_pe framework
     "demo_regress.py",
     "demo_pe.py",
     "demo_values.py",

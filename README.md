@@ -14,7 +14,6 @@ version is pinned to `~=0.22.20`.
 ```
 src/kirin_pe/      the framework (installable package)
 examples/          walkthrough examples and their helper modules
-examples/steps/    the step-by-step drafts from the discussion
 tests/             pytest suite; tests/testdialects/ holds the dialects it uses
 benchmarks/        interpreter vs residual timings, see benchmarks/README.md
 ```
@@ -79,9 +78,6 @@ Paths are relative to `examples/`.
 
 | File | Shows |
 |---|---|
-| `steps/kirin_futamura.py`, `steps/demo.py` | First version: hand-written `Dyn` dunders, `scf.IfElse` rule |
-| `steps/kirin_futamura_generic.py`, `steps/demo_generic.py` | One emission rule; dunders generated from `operator`; generic thunk fallback |
-| `steps/kirin_futamura_native.py`, `steps/demo_native.py` | Operators printed as native Python syntax |
 | `demo_regress.py` | The original kernel on the final framework |
 | `demo_pe.py` | Statement-level `PrimitiveTable` registration, effects |
 | `demo_values.py` | Value-level API: `staged`, `where`, NumPy ufuncs, `@dynamic` objects |
