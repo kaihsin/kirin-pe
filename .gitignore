@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# kirin_pe.export output from examples/demo_export.py
+examples/out_*.py
+
+# Kirin compilation cache
+__kirincache__/

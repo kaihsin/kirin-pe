@@ -1,0 +1,108 @@
+{
+  "env": {
+    "date": "2026-10-14",
+    "python": "3.13.0",
+    "kirin": "0.22.20",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "cpu": "Intel(R) Core(TM) i7-14700KF"
+  },
+  "results": {
+    "builtin": [
+      {
+        "config": "n=2, k=0",
+        "specialize_ms": 0.691451998136472,
+        "interp_us": 90.71025919984095,
+        "residual_us": 2.1964978899632115,
+        "hand_us": 0.10799830799805932
+      },
+      {
+        "config": "n=2, k=10",
+        "specialize_ms": 0.691451998136472,
+        "interp_us": 185.27276999884634,
+        "residual_us": 2.3199767600453924,
+        "hand_us": 0.19425752750248648
+      },
+      {
+        "config": "n=2, k=100",
+        "specialize_ms": 0.691451998136472,
+        "interp_us": 1012.9095449883606,
+        "residual_us": 3.2710318099998403,
+        "hand_us": 0.8578544839983806
+      }
+    ],
+    "plain": [
+      {
+        "config": "n=2, k=0",
+        "specialize_ms": 1.289895997615531,
+        "interp_us": 88.71779639885062,
+        "residual_us": 2.6804646699747536
+      },
+      {
+        "config": "n=2, k=10",
+        "specialize_ms": 1.289895997615531,
+        "interp_us": 335.19232400431065,
+        "residual_us": 4.0993248400627635
+      },
+      {
+        "config": "n=2, k=100",
+        "specialize_ms": 1.289895997615531,
+        "interp_us": 2563.0258299497655,
+        "residual_us": 13.623788900076761
+      }
+    ],
+    "values": [
+      {
+        "config": "n=2, k=0",
+        "specialize_ms": 0.9799809995456599,
+        "interp_us": 100.17331299968646,
+        "residual_us": 3.8938763799524168
+      },
+      {
+        "config": "n=2, k=10",
+        "specialize_ms": 0.9799809995456599,
+        "interp_us": 393.6761689983541,
+        "residual_us": 5.884051159955561
+      },
+      {
+        "config": "n=2, k=100",
+        "specialize_ms": 0.9799809995456599,
+        "interp_us": 2974.652260018047,
+        "residual_us": 19.874675199389458
+      }
+    ],
+    "primitives": [
+      {
+        "config": "n=2, k=0",
+        "specialize_ms": 0.45722100185230374,
+        "interp_us": 73.9341553999111,
+        "residual_us": 2.2785944399947766
+      },
+      {
+        "config": "n=2, k=10",
+        "specialize_ms": 0.45722100185230374,
+        "interp_us": 245.6792110024253,
+        "residual_us": 2.916636549998657
+      },
+      {
+        "config": "n=2, k=100",
+        "specialize_ms": 0.45722100185230374,
+        "interp_us": 1691.4571400047862,
+        "residual_us": 7.24110314011341
+      }
+    ],
+    "impl_control": [
+      {
+        "config": "mode, n, verbose static",
+        "specialize_ms": 1.422709996404592,
+        "interp_us": 30.14785999985179,
+        "residual_us": 0.6962706759950379
+      },
+      {
+        "config": "all dynamic",
+        "specialize_ms": 1.8578430026536807,
+        "interp_us": 30.47590060014045,
+        "residual_us": 0.8146057420090074
+      }
+    ]
+  }
+}

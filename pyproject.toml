@@ -1,0 +1,20 @@
+[project]
+name = "kirin-pe"
+version = "0.1.0"
+description = "First Futamura projection on Kirin: specialize a kernel into a plain Python function"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "kaihsin", email = "khwu@quera.com" }]
+# kirin_pe uses Kirin internals (Signature, registry.interpreter): keep this range tight.
+dependencies = ["kirin-toolchain~=0.22.20"]
+
+[dependency-groups]
+dev = ["pytest>=8", "numpy"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]  # makes the `testdialects` package importable
