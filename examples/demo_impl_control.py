@@ -46,7 +46,7 @@ for i, static in enumerate(cases):
 
     # export and run in a fresh process
     path = f"out_control_{i}.py"
-    pe.export(f, path, state="import")
+    pe.export(f, path, state=pe.ExportState.IMPORT)
     full = {"x": 0.3, "mode": 1, "n": 3, "verbose": 1, **static}
     args = [full[p] for p in dyn]
     code = (f"import runpy, json, ctl; m = runpy.run_path({path!r});"

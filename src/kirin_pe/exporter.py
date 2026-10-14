@@ -7,6 +7,15 @@ import pickle
 import subprocess
 import sys
 import types as pytypes
+from enum import Enum
+
+
+class ExportState(str, Enum):
+    """What `export` does with mutable module-level state the residual touches."""
+
+    ERROR = "error"    # refuse to export
+    IMPORT = "import"  # import the global: binds to the target process's own copy
+    PICKLE = "pickle"  # embed a snapshot of its current value
 
 
 class ExportError(Exception):
@@ -48,7 +57,7 @@ def _is_code(obj):
     return isinstance(obj, (pytypes.ModuleType, type)) or callable(obj)
 
 
-def export(fn, path, *, state: str = "error", check: bool = True) -> str:
+def export(fn, path, *, state: ExportState | str = ExportState.ERROR, check: bool = True) -> str:
     """Write the residual `fn` as a standalone Python module at `path`.
 
     Each lifted object becomes:
@@ -57,14 +66,15 @@ def export(fn, path, *, state: str = "error", check: bool = True) -> str:
       * an error, if it's a Kirin fallback thunk (needs Kirin + the IR to run).
 
     `state` decides what happens to *mutable module-level state* the residual
-    touches (e.g. a LOG list): "error" (default) refuses, "import" binds to the
-    target process's own copy of that global, "pickle" embeds a snapshot.
+    touches (e.g. a LOG list): `ExportState.ERROR` (default) refuses,
+    `ExportState.IMPORT` binds to the target process's own copy of that global,
+    `ExportState.PICKLE` embeds a snapshot. The plain strings "error", "import"
+    and "pickle" are accepted too.
 
     With `check=True` the module is loaded in a fresh interpreter to make sure
     every import resolves. Returns the generated source.
     """
-    if state not in ("error", "import", "pickle"):
-        raise ValueError("state must be 'error', 'import' or 'pickle'")
+    state = ExportState(state)  # ValueError for anything else
     meta = getattr(fn, "__kirin_pe__", None)
     if meta is None:
         raise TypeError("not a residual produced by kirin_pe.specialize")
@@ -90,14 +100,14 @@ def export(fn, path, *, state: str = "error", check: bool = True) -> str:
         elif o and (_is_code(obj) or isinstance(obj, _IMMUTABLE)):
             imports.append(f"from {o[0]} import {o[1]}" + (f" as {name}" if name != o[1] else ""))
         elif o:  # mutable module-level state
-            if state == "import":
+            if state is ExportState.IMPORT:
                 imports.append(f"from {o[0]} import {o[1]}" + (f" as {name}" if name != o[1] else "")
                                + "  # NOTE: the target process's own copy")
-            elif state == "pickle":
+            elif state is ExportState.PICKLE:
                 data[name] = obj
             else:
                 problems.append(f"{name}: mutable global {o[0]}.{o[1]} ({type(obj).__name__}); "
-                                "pass state='import' or state='pickle'")
+                                "pass state=ExportState.IMPORT or ExportState.PICKLE")
         else:
             data[name] = obj  # a static value lifted during specialization
 

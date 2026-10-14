@@ -28,9 +28,9 @@ from .emitter import Dyn, Emitter, NeedsResidual, is_dyn
 from .values import dynamic, max, min, staged, where
 from .tables import PrimitiveTable, primitive, rule
 from .specializer import Specializer, specialize
-from .exporter import ExportError, export
+from .exporter import ExportError, ExportState, export
 from . import rules as _rules  # noqa: F401  registers the built-in scf rules
 
-__all__ = ["specialize", "export", "ExportError", "staged", "dynamic", "where", "min", "max", "is_dyn",
+__all__ = ["specialize", "export", "ExportError", "ExportState", "staged", "dynamic", "where", "min", "max", "is_dyn",
            "PrimitiveTable", "primitive", "rule",
            "Dyn", "Emitter", "Specializer", "NeedsResidual"]

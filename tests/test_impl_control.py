@@ -69,7 +69,7 @@ def test_dynamic_control_flow_compiles_to_helpers():
 def test_export_runs_in_fresh_process(i, static, run_fresh):
     f = pe.specialize(kern, **static)
     path = f"out_control_{i}.py"
-    pe.export(f, path, state="import")
+    pe.export(f, path, state=pe.ExportState.IMPORT)
     full = {**SAMPLE, **static}
     args = [full[p] for p in PARAMS if p not in static]
     out = run_fresh(f"import runpy, json; from testdialects import ctl;"

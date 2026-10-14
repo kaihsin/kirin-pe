@@ -37,7 +37,7 @@ by name: `cd examples && uv run python demo_pe.py`. `demo_export.py` writes
 import kirin_pe as pe
 f = pe.specialize(kernel, n=3, lo=-1.0)   # Python function of the other args
 print(f.__source__)
-pe.export(f, "out.py", state="import")    # standalone module, checked in a fresh process
+pe.export(f, "out.py", state=pe.ExportState.IMPORT)  # standalone module, checked in a fresh process
 ```
 
 How a statement is turned into residual code, in order:

@@ -27,17 +27,17 @@ try:
 except pe.ExportError as e:
     print(f"2a. default refuses:\n{e}\n")
 
-pe.export(g, "out_plain.py", state="import")
+pe.export(g, "out_plain.py", state=pe.ExportState.IMPORT)
 got = fresh("import runpy, json, demo_plain as dp;"
             "m = runpy.run_path('out_plain.py'); t = dp.Tape();"
             "r = m['kernel_spec'](t, 0.4, 5); print(json.dumps([r, t.ops, dp.LOG]))")
 r, ops, log = dp.run_interp(0.4, 5)
 assert got == [r, [list(o) for o in ops], log]
-print("2b. state='import': results, tape ops and LOG match (LOG is the new process's own)\n")
+print("2b. ExportState.IMPORT: results, tape ops and LOG match (LOG is the new process's own)\n")
 
 shared = dp.Tape(); shared.rx(0.125)
 h = pe.specialize(dp.kernel, tape=shared, n=2, lo=-1.0, hi=2.0)
-src = pe.export(h, "out_static_tape.py", state="import")
+src = pe.export(h, "out_static_tape.py", state=pe.ExportState.IMPORT)
 print("\n".join(l for l in src.splitlines() if "_DATA" in l and "loads" not in l))
 got = fresh("import runpy, json; m = runpy.run_path('out_static_tape.py');"
             "r = m['kernel_spec'](0.4, 3); print(json.dumps([r, next(iter(m['_DATA'].values())).ops]))")

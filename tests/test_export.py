@@ -23,7 +23,7 @@ def test_mutable_module_state_refused_by_default(run_fresh):
 
 def test_state_import_binds_the_target_processs_global(run_fresh):
     g = pe.specialize(plain.kernel, n=2, lo=-1.0, hi=2.0)
-    src = pe.export(g, "out_plain.py", state="import")
+    src = pe.export(g, "out_plain.py", state=pe.ExportState.IMPORT)
     assert "from testdialects.plain import LOG" in src
     got = run_fresh("import runpy, json; from testdialects import plain;"
                     "m = runpy.run_path('out_plain.py'); t = plain.Tape();"
@@ -35,7 +35,7 @@ def test_state_import_binds_the_target_processs_global(run_fresh):
 def test_state_pickle_embeds_a_snapshot(run_fresh):
     plain.LOG[:] = [1.5]
     g = pe.specialize(plain.kernel, n=2, lo=-1.0, hi=2.0)
-    src = pe.export(g, "out_plain_pickle.py", state="pickle")
+    src = pe.export(g, "out_plain_pickle.py", state=pe.ExportState.PICKLE)
     assert "from testdialects.plain import LOG" not in src
     got = run_fresh("import runpy, json; from testdialects import plain;"
                     "m = runpy.run_path('out_plain_pickle.py');"
@@ -48,7 +48,7 @@ def test_static_object_is_pickled(run_fresh):
     shared = plain.Tape()
     shared.rx(0.125)
     h = pe.specialize(plain.kernel, tape=shared, n=2, lo=-1.0, hi=2.0)
-    src = pe.export(h, "out_static_tape.py", state="import")
+    src = pe.export(h, "out_static_tape.py", state=pe.ExportState.IMPORT)
     assert "_DATA = _pickle.loads(" in src
     got = run_fresh("import runpy, json; m = runpy.run_path('out_static_tape.py');"
                     "m['kernel_spec'](0.4, 3); print(json.dumps(next(iter(m['_DATA'].values())).ops))")
@@ -81,3 +81,8 @@ def test_rejects_unknown_state(tmp_path):
     f = pe.specialize(branchy.kern)
     with pytest.raises(ValueError):
         pe.export(f, tmp_path / "out.py", state="bogus")
+
+
+def test_state_accepts_plain_strings(run_fresh):
+    g = pe.specialize(plain.kernel, n=2, lo=-1.0, hi=2.0)
+    assert pe.export(g, "a.py", state="import") == pe.export(g, "b.py", state=pe.ExportState.IMPORT)
