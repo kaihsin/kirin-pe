@@ -41,7 +41,8 @@ separate.
 - The residual is **26–43× faster** than the interpreter with no loop iterations and
   **150–310× faster** at `k=100`. The gap grows with `k` because the interpreter pays
   per statement on every iteration.
-- `specialize` takes **0.5–2 ms**, so it pays for itself after a few dozen calls.
+- `specialize` takes **0.5–2 ms**, which is paid back after 7–63 calls
+  (specialization time divided by the time saved per call, at `k=0`).
 - On `builtin`, the residual is still about 2 µs slower than the hand-written
   version, whatever `k` is. Almost all of that is one line: Kirin lowers
   `range(k)` to `IList(range(0, k, 1), elem=types.Int)`, which costs about 1.8 µs to

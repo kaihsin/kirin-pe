@@ -9,6 +9,26 @@ Tested with `kirin-toolchain==0.22.20` on Python 3.10, 3.12 and 3.13. `kirin_pe`
 uses a few Kirin internals (`Signature`, `registry.interpreter`), so the Kirin
 version is pinned to `~=0.22.20`.
 
+## Performance
+
+Time per call: Kirin's interpreter against the residual from `kirin_pe.specialize`.
+Loop kernels are shown at 100 iterations of their dynamic loop.
+
+| Kernel | Interpreter (µs) | Residual (µs) | Speedup | `specialize` (ms, once) |
+|---|---|---|---|---|
+| Kirin's own dialects only | 1,013 | 3.3 | **310×** | 0.7 |
+| plain impls, no `kirin_pe` API | 2,563 | 13.6 | **188×** | 1.3 |
+| impls written against the value API | 2,975 | 19.9 | **150×** | 1.0 |
+| `pe.primitive` registrations | 1,691 | 7.2 | **234×** | 0.5 |
+| impls with `if`/`for`/`while`, all inputs dynamic | 30 | 0.8 | **37×** | 1.9 |
+
+The residual is 26–43× faster with no loop iterations, and the gap grows with the
+loop count, because the interpreter pays for every statement on every iteration.
+Specializing costs 0.5–2 ms once, which is paid back after 7–63 calls.
+Measured on Intel(R) Core(TM) i7-14700KF, Python 3.13.0, kirin-toolchain 0.22.20, 2026-10-14.
+Full tables, method and caveats are in [benchmarks/](benchmarks/README.md).
+Re-run with `uv run python benchmarks/bench.py`.
+
 ## Layout
 
 ```
